@@ -1,6 +1,7 @@
 <?php
 
 use PHPUnit\Framework\Attributes\Test;
+use William\Cards\Card;
 
 class CardTest extends TestCase
 {
@@ -8,7 +9,7 @@ class CardTest extends TestCase
     public function card_is_a_william_card()
     {
         $card = $this->basicLandCard();
-        $this->assertInstanceOf("William\Cards\Card", $card);
+        $this->assertInstanceOf(Card::class, $card);
     }
 
     #[Test]

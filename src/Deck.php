@@ -4,6 +4,7 @@ namespace William;
 
 use Illuminate\Support\Collection;
 use William\Cards\BasicLand;
+use William\Exceptions\NoCardsLeftException;
 
 class Deck extends CardCollection
 {
@@ -13,10 +14,11 @@ class Deck extends CardCollection
     public function __construct()
     {
         $cards = [];
-        for ($x = 0; $x < 30; $x++) {
+        for ($pair = 0; $pair < 30; $pair++) {
             $cards[] = BasicLand::make('Forest');
             $cards[] = BasicLand::make('Mountain');
         }
+
         $this->cards = new Collection($cards);
         $this->drawn = new Collection();
     }
@@ -33,18 +35,20 @@ class Deck extends CardCollection
 
     public function draw($number = 1)
     {
-        $cards = new Collection();
+        $drawnCards = new Collection();
+
         while ($number > 0) {
             if ($this->cards->count() <= 0) {
-                throw new Exceptions\NoCardsLeftException();
+                throw new NoCardsLeftException();
             }
+
             $number--;
             $card = $this->cards->pop();
             $this->drawn->push($card);
-            $cards->push($card);
+            $drawnCards->push($card);
         }
 
-        return $cards;
+        return $drawnCards;
     }
 
     public function size()

@@ -1,7 +1,6 @@
 <?php
 
 use PHPUnit\Framework\Attributes\Test;
-
 use PHPUnit\Framework\TestCase;
 use William\Turn;
 

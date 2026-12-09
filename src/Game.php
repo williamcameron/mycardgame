@@ -3,6 +3,8 @@
 namespace William;
 
 use Illuminate\Support\Collection;
+use William\Exceptions\NoPlayersException;
+use William\Exceptions\NotEnoughPlayersException;
 
 class Game
 {
@@ -19,15 +21,21 @@ class Game
 
     public function activePlayer()
     {
-        return $this->players->all()[($this->turn + 1) % 2];
+        $playerIndex = ($this->turn + 1) % 2;
+
+        return $this->players->all()[$playerIndex];
     }
 
     public function start()
     {
-        if ($this->players->count() == 0) {
-            throw new Exceptions\NoPlayersException();
-        } elseif ($this->players->count() == 1) {
-            throw new Exceptions\NotEnoughPlayersException();
+        $playerCount = $this->players->count();
+
+        if ($playerCount == 0) {
+            throw new NoPlayersException();
+        }
+
+        if ($playerCount == 1) {
+            throw new NotEnoughPlayersException();
         }
 
         $this->started = true;
@@ -37,7 +45,7 @@ class Game
     public function drawOpeningHands()
     {
         foreach ($this->players as $player) {
-            for ($x = 0; $x < 7; $x++) {
+            for ($cardsDrawn = 0; $cardsDrawn < 7; $cardsDrawn++) {
                 $player->hand()->add($player->deck()->drawCard());
             }
         }

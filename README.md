@@ -18,6 +18,13 @@ composer check-platform-reqs
 composer test
 ```
 
+PHP source and tests use PSR-12. Run the formatter or check the style without editing files.
+
+```sh
+vendor/bin/php-cs-fixer fix --sequential
+vendor/bin/php-cs-fixer check --sequential
+```
+
 ## Roadmap
 
 | Priority | Milestone | Done when |

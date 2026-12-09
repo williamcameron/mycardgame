@@ -1,7 +1,6 @@
 <?php
 
 use PHPUnit\Framework\Attributes\Test;
-
 use William\CardCollection;
 
 class CardCollectionTest extends TestCase

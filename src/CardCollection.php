@@ -1,10 +1,4 @@
 <?php
-/**
- * Created by PhpStorm.
- * User: william
- * Date: 3/5/17
- * Time: 11:14 PM.
- */
 
 namespace William;
 
@@ -14,11 +8,11 @@ class CardCollection extends Collection
 {
     public function getByName($name)
     {
-        foreach ($this->items as $k => $i) {
-            if ($i->name() == $name) {
-                $this->pull($k);
+        foreach ($this->items as $key => $card) {
+            if ($card->name() == $name) {
+                $this->pull($key);
 
-                return $i;
+                return $card;
             }
         }
     }

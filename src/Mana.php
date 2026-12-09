@@ -6,8 +6,8 @@ use William\Exceptions\ManaTypeNotFoundException;
 
 class Mana
 {
-    const GREEN = 1;
-    const RED = 2;
+    public const GREEN = 1;
+    public const RED = 2;
 
     private $type;
 

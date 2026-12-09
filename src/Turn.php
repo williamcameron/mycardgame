@@ -4,8 +4,8 @@ namespace William;
 
 class Turn
 {
-    const PHASE_UNTAP = 1;
-    const PHASE_UPKEEP = 2;
+    public const PHASE_UNTAP = 1;
+    public const PHASE_UPKEEP = 2;
 
     private $currentPhase;
 

@@ -1,33 +1,29 @@
 <?php
 
-  use William\Cards\BasicLand;
+use William\Cards\BasicLand;
 use William\Cards\Creature;
+use William\Game;
+use William\Player;
 
-  /**
-   * Base Test Case class for all to extend. Includes config and test helpers.
-   */
-  class TestCase extends \PHPUnit\Framework\TestCase
-  {
-      protected function basicLandCard()
-      {
-          return BasicLand::make('Forest');
-      }
+class TestCase extends \PHPUnit\Framework\TestCase
+{
+    protected function basicLandCard(): BasicLand
+    {
+        return BasicLand::make('Forest');
+    }
 
-      protected function basicCreatureCard($specificCardName = 'Balduvian Bears')
-      {
-          return Creature::make($specificCardName);
-      }
+    protected function basicCreatureCard($specificCardName = 'Balduvian Bears'): Creature
+    {
+        return Creature::make($specificCardName);
+    }
 
-      /**
-       * @return \William\Game
-       */
-      protected function startTestGame()
-      {
-          $game = new William\Game();
-          $game->addPlayer(new William\Player());
-          $game->addPlayer(new William\Player());
-          $game->start();
+    protected function startTestGame(): Game
+    {
+        $game = new Game();
+        $game->addPlayer(new Player());
+        $game->addPlayer(new Player());
+        $game->start();
 
-          return $game;
-      }
-  }
+        return $game;
+    }
+}

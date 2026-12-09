@@ -25,12 +25,28 @@ class Card
      */
     private function loadCardByName($name)
     {
-        // TODO: Extract to Database or external file, cant have this inline
-        $cards = [];
-        $cards['Forest'] = ['land' => true, 'tapsFor' => 'green'];
-        $cards['Mountain'] = ['land' => true, 'tapsFor' => 'red'];
-        $cards['Balduvian Bears'] = ['creature' => true, 'cost' => '1G', 'power' => 2, 'toughness' => 2];
-        $cards['Norwood Ranger'] = ['creature' => true, 'cost' => 'G', 'power' => 1, 'toughness' => 2];
+        $cards = [
+            'Forest' => [
+                'land' => true,
+                'tapsFor' => 'green',
+            ],
+            'Mountain' => [
+                'land' => true,
+                'tapsFor' => 'red',
+            ],
+            'Balduvian Bears' => [
+                'creature' => true,
+                'cost' => '1G',
+                'power' => 2,
+                'toughness' => 2,
+            ],
+            'Norwood Ranger' => [
+                'creature' => true,
+                'cost' => 'G',
+                'power' => 1,
+                'toughness' => 2,
+            ],
+        ];
 
         $this->name = $name;
         $attributes = $cards[$name];

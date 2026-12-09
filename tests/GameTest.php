@@ -1,6 +1,11 @@
 <?php
 
 use PHPUnit\Framework\Attributes\Test;
+use William\Exceptions\NoPlayersException;
+use William\Exceptions\NotEnoughManaException;
+use William\Exceptions\NotEnoughPlayersException;
+use William\Game;
+use William\Player;
 
 class GameTest extends TestCase
 {
@@ -13,17 +18,18 @@ class GameTest extends TestCase
     #[Test]
     public function game_is_a_game_object()
     {
-        $game = new William\Game();
-        $this->assertInstanceOf("William\Game", $game);
+        $game = new Game();
+        $this->assertInstanceOf(Game::class, $game);
     }
 
     #[Test]
     public function game_with_no_players_wont_start()
     {
-        $game = new William\Game();
+        $game = new Game();
         $this->assertFalse($game->started());
-        $this->expectException(\William\Exceptions\NoPlayersException::class);
-        $game->start();    }
+        $this->expectException(NoPlayersException::class);
+        $game->start();
+    }
 
     #[Test]
     public function game_with_two_players_starts()
@@ -35,10 +41,11 @@ class GameTest extends TestCase
     #[Test]
     public function game_with_one_player_wont_start()
     {
-        $game = new William\Game();
-        $game->addPlayer(new William\Player());
-        $this->expectException(\William\Exceptions\NotEnoughPlayersException::class);
-        $game->start();    }
+        $game = new Game();
+        $game->addPlayer(new Player());
+        $this->expectException(NotEnoughPlayersException::class);
+        $game->start();
+    }
 
     #[Test]
     public function active_player_method_returns_player_one_correctly()
@@ -154,7 +161,7 @@ class GameTest extends TestCase
 
         $this->assertEquals(0, $game->activePlayer()->manaPool()->size());
 
-        $this->expectException(\William\Exceptions\NotEnoughManaException::class);
+        $this->expectException(NotEnoughManaException::class);
         $game->activePlayer()->play($this->basicCreatureCard()->name());
     }
 
