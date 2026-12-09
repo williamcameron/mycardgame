@@ -1,5 +1,7 @@
 <?php
 
+use PHPUnit\Framework\Attributes\Test;
+
 use William\Mana;
 
 class ManaTest extends TestCase
@@ -9,7 +11,7 @@ class ManaTest extends TestCase
         $this->assertTrue(true);
     }
 
-    /** @test */
+    #[Test]
     public function tapping_forest_produces_green_mana()
     {
         $game = $this->startTestGame();
@@ -20,7 +22,7 @@ class ManaTest extends TestCase
         $this->assertEquals(MANA::GREEN, $game->activePlayer()->manaPool()->first()->type());
     }
 
-    /** @test */
+    #[Test]
     public function tapping_mountain_produces_red_mana()
     {
         $game = $this->startTestGame();
@@ -31,12 +33,10 @@ class ManaTest extends TestCase
         $this->assertEquals(MANA::RED, $game->activePlayer()->manaPool()->first()->type());
     }
 
-    /**
-     * @test
-     * @expectedException William\Exceptions\ManaTypeNotFoundException
-     */
+    #[Test]
     public function trying_to_find_invalid_mana_type_throws_exception()
     {
+        $this->expectException(\William\Exceptions\ManaTypeNotFoundException::class);
         Mana::findByName('invalid_name');
     }
 }

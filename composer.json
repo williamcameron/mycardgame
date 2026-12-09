@@ -1,15 +1,27 @@
 {
     "require": {
-        "phpunit/phpunit": "^4.8",
-        "illuminate/database": "^8.83",
-        "phpmd/phpmd": "~2.6",
-        "friendsofphp/php-cs-fixer": "^2.1"
+        "php": "^8.4.1",
+        "illuminate/collections": "^13.0"
+    },
+    "require-dev": {
+        "friendsofphp/php-cs-fixer": "^3.0",
+        "phpmd/phpmd": "^2.15",
+        "phpunit/phpunit": "^13.5"
     },
     "autoload": {
         "psr-4": {
-	    			"William\\": "src/",
-						"": "tests/"
-				}
+            "William\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "classmap": ["tests/TestCase.php"]
+    },
+    "config": {
+        "platform": {
+            "php": "8.4.1"
+        }
+    },
+    "scripts": {
+        "test": "phpunit"
     }
-
 }

@@ -1,5 +1,7 @@
 <?php
 
+use PHPUnit\Framework\Attributes\Test;
+
 use PHPUnit\Framework\TestCase;
 use William\Turn;
 
@@ -10,14 +12,14 @@ class TurnTest extends TestCase
         $this->assertTrue(true);
     }
 
-    /** @test */
+    #[Test]
     public function turn_starts_with_untap_phase()
     {
         $turn = new Turn();
         $this->assertEquals(Turn::PHASE_UNTAP, $turn->phase());
     }
 
-    /** @test */
+    #[Test]
     public function end_untap_moves_to_upkeep_phase()
     {
         $turn = new Turn();

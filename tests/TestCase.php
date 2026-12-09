@@ -6,7 +6,7 @@ use William\Cards\Creature;
   /**
    * Base Test Case class for all to extend. Includes config and test helpers.
    */
-  class TestCase extends PHPUnit_Framework_TestCase
+  class TestCase extends \PHPUnit\Framework\TestCase
   {
       protected function basicLandCard()
       {

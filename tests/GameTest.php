@@ -1,64 +1,60 @@
 <?php
 
+use PHPUnit\Framework\Attributes\Test;
+
 class GameTest extends TestCase
 {
-    /** @test */
+    #[Test]
     public function php_unit_works()
     {
         $this->assertTrue(true);
     }
 
-    /** @test */
+    #[Test]
     public function game_is_a_game_object()
     {
         $game = new William\Game();
         $this->assertInstanceOf("William\Game", $game);
     }
 
-    /** @test
-     * @expectedException William\Exceptions\NoPlayersException
-     */
+    #[Test]
     public function game_with_no_players_wont_start()
     {
         $game = new William\Game();
         $this->assertFalse($game->started());
-        $game->start();
-        $this->fail('Game with no players started.  Should have failed.');
-    }
+        $this->expectException(\William\Exceptions\NoPlayersException::class);
+        $game->start();    }
 
-    /** @test */
+    #[Test]
     public function game_with_two_players_starts()
     {
         $game = $this->startTestGame();
         $this->assertTrue($game->started());
     }
 
-    /** @test
-     * @expectedException William\Exceptions\NotEnoughPlayersException
-     */
+    #[Test]
     public function game_with_one_player_wont_start()
     {
         $game = new William\Game();
         $game->addPlayer(new William\Player());
-        $game->start();
-        $this->fail('Game with one player started. Should have failed.');
-    }
+        $this->expectException(\William\Exceptions\NotEnoughPlayersException::class);
+        $game->start();    }
 
-    /** @test */
+    #[Test]
     public function active_player_method_returns_player_one_correctly()
     {
         $game = $this->startTestGame();
         $this->assertSame($game->activePlayer(), $game->players()->first());
     }
 
-    /** @test */
+    #[Test]
     public function start_of_game_it_is_turn_1()
     {
         $game = $this->startTestGame();
         $this->assertEquals(1, $game->turn());
     }
 
-    /** @test */
+    #[Test]
     public function active_player_returns_player_two_on_turn_two()
     {
         $game = $this->startTestGame();
@@ -67,7 +63,7 @@ class GameTest extends TestCase
         $this->assertSame($game->activePlayer(), $game->players()[1]);
     }
 
-    /** @test */
+    #[Test]
     public function player_drawing_opening_hand_has_7_cards_in_hand()
     {
         $game = $this->startTestGame();
@@ -77,7 +73,7 @@ class GameTest extends TestCase
         $this->assertEquals(7, $game->activePlayer()->hand()->size());
     }
 
-    /** @test */
+    #[Test]
     public function player_drawing_opening_hand_leaves_53_cards_in_deck()
     {
         $game = $this->startTestGame();
@@ -87,7 +83,7 @@ class GameTest extends TestCase
         $this->assertEquals(53, $game->activePlayer()->deck()->size());
     }
 
-    /** @test */
+    #[Test]
     public function playing_a_card_reduces_hand_size()
     {
         $game = $this->startTestGame();
@@ -97,7 +93,7 @@ class GameTest extends TestCase
         $this->assertEquals(6, $game->activePlayer()->hand()->size());
     }
 
-    /** @test */
+    #[Test]
     public function playing_two_cards_reduces_hand_size()
     {
         $game = $this->startTestGame();
@@ -108,7 +104,7 @@ class GameTest extends TestCase
         $this->assertEquals(5, $game->activePlayer()->hand()->size());
     }
 
-    /** @test */
+    #[Test]
     public function playing_three_cards_reduces_hand_size()
     {
         $game = $this->startTestGame();
@@ -121,7 +117,7 @@ class GameTest extends TestCase
         $this->assertEquals(4, $game->activePlayer()->hand()->size());
     }
 
-    /** @test */
+    #[Test]
     public function player_can_tap_basic_land_for_mana()
     {
         $game = $this->startTestGame();
@@ -134,7 +130,7 @@ class GameTest extends TestCase
         $this->assertEquals(1, $game->activePlayer()->manaPool()->size());
     }
 
-    /** @test */
+    #[Test]
     public function tapping_two_land_adds_2_mana_to_pool()
     {
         $game = $this->startTestGame();
@@ -149,10 +145,7 @@ class GameTest extends TestCase
         $this->assertEquals(2, $game->activePlayer()->manaPool()->size());
     }
 
-    /**
-     * @test
-     * @expectedException William\Exceptions\NotEnoughManaException
-     */
+    #[Test]
     public function cant_play_creature_with_no_mana()
     {
         $game = $this->startTestGame();
@@ -161,12 +154,11 @@ class GameTest extends TestCase
 
         $this->assertEquals(0, $game->activePlayer()->manaPool()->size());
 
+        $this->expectException(\William\Exceptions\NotEnoughManaException::class);
         $game->activePlayer()->play($this->basicCreatureCard()->name());
-
-        $this->fail('Possible to play creature with not enough mana.');
     }
 
-    /** @test */
+    #[Test]
     public function playing_creature_uses_mana()
     {
         $game = $this->startTestGame();
@@ -178,7 +170,7 @@ class GameTest extends TestCase
         $this->assertEquals(0, $game->activePlayer()->manaPool()->size());
     }
 
-    /** @test */
+    #[Test]
     public function players_start_game_with_20_health()
     {
         $game = $this->startTestGame();

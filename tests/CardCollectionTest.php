@@ -1,16 +1,18 @@
 <?php
 
+use PHPUnit\Framework\Attributes\Test;
+
 use William\CardCollection;
 
 class CardCollectionTest extends TestCase
 {
-    /** @test */
+    #[Test]
     public function php_unit_works()
     {
         $this->assertTrue(true);
     }
 
-    /** @test */
+    #[Test]
     public function adding_to_card_collection_increases_size()
     {
         $cardCollection = new CardCollection();

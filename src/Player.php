@@ -47,7 +47,7 @@ class Player
             throw new NotEnoughManaException();
         }
         $this->battlefield->add($card);
-        $this->manaPool()->remove('');
+        $this->manaPool()->remove(1);
     }
 
     public function tap($cardName = '')

@@ -1,17 +1,19 @@
 <?php
 
+use PHPUnit\Framework\Attributes\Test;
+
 use William\Battlefield;
 use William\CardCollection;
 
 class BattlefieldTest extends TestCase
 {
-    /** @test */
+    #[Test]
     public function php_unit_works()
     {
         $this->assertTrue(true);
     }
 
-    /** @test */
+    #[Test]
     public function battlefield_is_a_card_collection()
     {
         $battlefield = new Battlefield();
