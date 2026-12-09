@@ -12,17 +12,22 @@ class Player
     private $manapool;
     private $name;
 
-    public function __construct($name = '')
+    public function __construct($name = '', ?Deck $deck = null)
     {
         if ($name == '') {
             $name = 'Player ' . mt_rand(0, 10);
         }
 
         $this->name = $name;
-        $this->deck = new Deck();
+        $this->deck = $deck ?? new Deck();
         $this->hand = new Hand();
         $this->manapool = new Manapool();
         $this->battlefield = new Battlefield();
+    }
+
+    public function name()
+    {
+        return $this->name;
     }
 
     public function deck()

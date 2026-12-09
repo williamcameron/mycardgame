@@ -11,12 +11,14 @@ class Deck extends CardCollection
     private $cards;
     private $drawn;
 
-    public function __construct()
+    public function __construct(?array $cards = null)
     {
-        $cards = [];
-        for ($pair = 0; $pair < 30; $pair++) {
-            $cards[] = BasicLand::make('Forest');
-            $cards[] = BasicLand::make('Mountain');
+        if ($cards === null) {
+            $cards = [];
+            for ($pair = 0; $pair < 30; $pair++) {
+                $cards[] = BasicLand::make('Forest');
+                $cards[] = BasicLand::make('Mountain');
+            }
         }
 
         $this->cards = new Collection($cards);

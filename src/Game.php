@@ -2,6 +2,7 @@
 
 namespace William;
 
+use DomainException;
 use Illuminate\Support\Collection;
 use William\Exceptions\NoPlayersException;
 use William\Exceptions\NotEnoughPlayersException;
@@ -36,6 +37,10 @@ class Game
 
         if ($playerCount == 1) {
             throw new NotEnoughPlayersException();
+        }
+
+        if ($playerCount > 2) {
+            throw new DomainException('A game can start with at most two players.');
         }
 
         $this->started = true;
